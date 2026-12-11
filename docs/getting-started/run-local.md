@@ -21,11 +21,11 @@ git clone https://github.com/k2hvn/one-mob.git
 git clone https://github.com/k2hvn/one-doc.git
 ```
 
-=== "Workspace Setup Prompt (Clone & Verify)"
+**Workspace Setup Prompt (Clone & Verify):**
 
-    ```text
-    In my workspace root directory, verify which `one-*` repositories (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) are already cloned, clone any missing ones from `https://github.com/k2hvn/<repo>.git`, and confirm each repo is on its default branch (`init` for `one-ai` and `one-doc`, `master` for the rest).
-    ```
+```text
+In my workspace root directory, verify which `one-*` repositories (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) are already cloned, clone any missing ones from `https://github.com/k2hvn/<repo>.git`, and confirm each repo is on its default branch (`init` for `one-ai` and `one-doc`, `master` for the rest).
+```
 
 ---
 
@@ -45,11 +45,11 @@ Required variables in `.env` include:
 | `AI_SERVICE_TOKEN` | Shared internal service token (defaults to `dev-ai-service-token` in Compose) |
 | `WEB_ORIGIN` | Allowed web origin (e.g. `http://localhost:8001` or `http://localhost:3001`) |
 
-=== "Env Check Prompt (Safe Verification)"
+**Env Check Prompt (Safe Verification):**
 
-    ```text
-    Without printing any secret values or full `.env` contents, check whether `.env` exists at the workspace root and verify that all required keys referenced by `docker-compose.yml` (`REDIS_PASSWORD`, `DB_HOST`, `KEYCLOAK_URL`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS`, `FILE_ENCRYPTION_KEY`) are defined and non-empty. List only the names of any missing keys.
-    ```
+```text
+Without printing any secret values or full `.env` contents, check whether `.env` exists at the workspace root and verify that all required keys referenced by `docker-compose.yml` (`REDIS_PASSWORD`, `DB_HOST`, `KEYCLOAK_URL`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS`, `FILE_ENCRYPTION_KEY`) are defined and non-empty. List only the names of any missing keys.
+```
 
 ---
 
@@ -91,49 +91,49 @@ docker compose logs -f api web
 
 When actively editing a single component, you can run its dev server directly on your host:
 
-=== "one-web (Next.js)"
+### `one-web` (Next.js)
 
-    ```bash
-    cd one-web
-    npm ci
-    npm run dev
-    # Runs on http://localhost:3001
-    ```
+```bash
+cd one-web
+npm ci
+npm run dev
+# Runs on http://localhost:3001
+```
 
-=== "one-api (Go)"
+### `one-api` (Go)
 
-    ```bash
-    cd one-api
-    make build
-    go test ./...
-    ```
+```bash
+cd one-api
+make build
+go test ./...
+```
 
-=== "one-queue & one-cli (Go)"
+### `one-queue` & `one-cli` (Go)
 
-    ```bash
-    cd one-queue && go vet ./... && go test ./...
-    cd ../one-cli && go vet ./... && go test ./... && go build -o /dev/null .
-    ```
+```bash
+cd one-queue && go vet ./... && go test ./...
+cd ../one-cli && go vet ./... && go test ./... && go build -o /dev/null .
+```
 
-=== "one-mcp & one-ai (Python)"
+### `one-mcp` & `one-ai` (Python)
 
-    ```bash
-    cd one-mcp && python3 -m unittest discover -s tests -v
-    cd ../one-ai && python3 -m compileall -q service/src service/interview_agent
-    python3 -m unittest discover -s service/tests -v
-    ```
+```bash
+cd one-mcp && python3 -m unittest discover -s tests -v
+cd ../one-ai && python3 -m compileall -q service/src service/interview_agent
+python3 -m unittest discover -s service/tests -v
+```
 
-=== "one-mob (Flutter)"
+### `one-mob` (Flutter)
 
-    ```bash
-    cd one-mob
-    flutter pub get
-    flutter analyze
-    flutter test
-    ```
+```bash
+cd one-mob
+flutter pub get
+flutter analyze
+flutter test
+```
 
-=== "Local Run Prompt"
+**Local Run Prompt:**
 
-    ```text
-    Help me start the `one` platform locally using `docker compose up -d --build` (or start only the specific service I am working on), then verify the health endpoints (`8090/health`, `8096/health`, `8097/health`, and `8001`) and summarize any errors from `docker compose logs` without printing secrets.
-    ```
+```text
+Help me start the `one` platform locally using `docker compose up -d --build` (or start only the specific service I am working on), then verify the health endpoints (`8090/health`, `8096/health`, `8097/health`, and `8001`) and summarize any errors from `docker compose logs` without printing secrets.
+```

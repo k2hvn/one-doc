@@ -14,11 +14,13 @@ Welcome to **`one-doc`**, the dedicated documentation site for the **`one` platf
 | `one-queue` | Go (`1.26.0`) | Durable jobs, batches, cron, broker, and DLQ service | `master` |
 | `one-cli` | Go (`1.24`) | Command-line interface for platform operations | `master` |
 | `one-charts` | Helm | Kubernetes Helm charts (`charts/one`) for `sit` and `prod` | `init` |
-| `one-doc` | MkDocs Material | Platform documentation (Read the Docs & GitHub Pages) | `init` |
+| `one-doc` | Sphinx (`sphinx_rtd_theme`) | Platform documentation (Read the Docs & GitHub Pages) | `init` |
 
-## Where to Start
+```{toctree}
+:maxdepth: 2
+:caption: Contents
 
-- **New to the workspace?** Start with [Getting Started](getting-started/index.md) to set up your environment.
-- **Need to install tools one by one?** Follow [Tool Setup (Step-by-Step Prompts)](getting-started/tool-setup.md) with copy-pasteable prompts for each tool.
-- **Ready to boot the stack?** See [Run Platform Locally](getting-started/run-local.md) for Docker Compose and native dev instructions.
-- **Updating documentation?** Check [Contributing](contributing.md).
+getting-started/index
+architecture/index
+contributing
+```

@@ -4,18 +4,18 @@ The `one` platform is structured as a set of focused repositories that communica
 
 ## High-Level Topology
 
-```mermaid
+```{mermaid}
 flowchart LR
-    Web["one-web<br/>(Next.js :8001)"] --> API["one-api<br/>(Go REST API :8090)"]
-    Mob["one-mob<br/>(Flutter)"] --> API
+    Web["one-web (Next.js :8001)"] --> API["one-api (Go REST API :8090)"]
+    Mob["one-mob (Flutter)"] --> API
     API --> DB[("PostgreSQL")]
     API --> Redis[("Redis :6379")]
-    API --> Queue["one-queue<br/>(Go Jobs :8097)"]
-    API --> AI["one-ai/service<br/>(Python :8095)"]
-    API --> LiveKit["LiveKit<br/>(WebRTC :17880)"]
-    AI --> MCP["one-mcp<br/>(MCP Server :8096)"]
+    API --> Queue["one-queue (Go Jobs :8097)"]
+    API --> AI["one-ai/service (Python :8095)"]
+    API --> LiveKit["LiveKit (WebRTC :17880)"]
+    AI --> MCP["one-mcp (MCP Server :8096)"]
     MCP --> API
-    Interview["interview-agent<br/>(Python)"] --> LiveKit
+    Interview["interview-agent (Python)"] --> LiveKit
     Interview --> API
 ```
 

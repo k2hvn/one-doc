@@ -22,7 +22,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build & Validate MkDocs
+    name: Build & Validate Sphinx Docs
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
@@ -40,23 +40,21 @@ jobs:
           pip install -r requirements.txt
 
       - name: Build documentation (strict)
-        env:
-          NO_MKDOCS_2_WARNING: "1"
-        run: mkdocs build --strict
+        run: sphinx-build -b html -W --keep-going docs _build/html
 
       - name: Setup Pages
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/init' || github.ref == 'refs/heads/master')
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/init' || github.ref == 'refs/heads/main')
         uses: actions/configure-pages@v5
 
       - name: Upload GitHub Pages artifact
-        if: github.event_name == 'push' && (github.ref == 'refs/heads/init' || github.ref == 'refs/heads/master')
+        if: github.event_name == 'push' && (github.ref == 'refs/heads/init' || github.ref == 'refs/heads/main')
         uses: actions/upload-pages-artifact@v3
         with:
-          path: site
+          path: _build/html
 
   deploy:
     name: Deploy to GitHub Pages
-    if: github.event_name == 'push' && (github.ref == 'refs/heads/init' || github.ref == 'refs/heads/master')
+    if: github.event_name == 'push' && (github.ref == 'refs/heads/init' || github.ref == 'refs/heads/main')
     needs: build
     runs-on: ubuntu-latest
     environment:

@@ -29,7 +29,10 @@ one/
 2. **Native Service Development (Fast edit-reload loop)**
    Run infrastructure (`redis`, `livekit`, etc.) in Docker and run the service you are actively developing natively (Go for `one-api`/`one-queue`/`one-cli`, Node.js for `one-web`, Python for `one-ai`/`one-mcp`, Flutter for `one-mob`).
 
-## Setup Roadmap
+```{toctree}
+:maxdepth: 2
+:caption: Setup Steps
 
-1. **[Step 1 — Tool Setup (One-by-One Prompts)](tool-setup.md)**: Verify and install each required tool on your machine using copy-pasteable prompts.
-2. **[Step 2 — Run Platform Locally](run-local.md)**: Clone repositories, configure `.env`, start Docker Compose or native dev servers, and verify health endpoints.
+tool-setup
+run-local
+```
