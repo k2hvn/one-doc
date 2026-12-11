@@ -2,6 +2,8 @@
 
 Install and verify each required tool **one by one**. Copy a prompt into your AI assistant or run the check command directly (works on **macOS** and **Windows**).
 
+> PostgreSQL and Redis do **not** need to be installed locally — they run via Docker Compose in [Run Platform Locally](run-local.md).
+
 ---
 
 ## 1. Git & GitHub CLI (`gh`)
@@ -23,7 +25,7 @@ Check if `git` and `gh` are installed and print their versions. If missing, give
 
 ## 2. Docker & Docker Compose
 
-Required for `docker-compose.yml` and container builds.
+Required for `docker-compose.yml`, PostgreSQL/Redis containers, and container builds.
 
 ```bash
 docker --version
@@ -39,24 +41,7 @@ Check if Docker and Docker Compose v2 (`docker compose version`) are installed a
 
 ---
 
-## 3. PostgreSQL & Redis
-
-Required by `one-api` (PostgreSQL `14+`; Docker Compose runs `redis:7-alpine`).
-
-```bash
-psql --version
-redis-cli --version
-```
-
-**Prompt:**
-
-```text
-Check if PostgreSQL (`psql`, `postgres`) 14+ and `redis-cli` are installed. Note `docker-compose.yml` provides `redis:7-alpine`, so I mainly need PostgreSQL 14+ and `psql`. Install and start PostgreSQL for my OS (macOS / Windows) if missing, then verify `psql` connects.
-```
-
----
-
-## 4. Go, Make & Poppler
+## 3. Go, Make & Poppler
 
 Required by `one-api` (`go 1.27.3`, `make`, Poppler for PDF imports), `one-queue` (`go 1.26.0`), and `one-cli` (`go 1.24`).
 
@@ -80,7 +65,7 @@ Check `go version`, `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pd
 
 ---
 
-## 5. Node.js & npm
+## 4. Node.js & npm
 
 Required by `one-web` (`node >=26 <27` in `one-web/package.json`).
 
@@ -97,7 +82,7 @@ Check `node -v` and `npm -v`. `one-web` requires Node.js `>=26 <27`. If missing 
 
 ---
 
-## 6. Python 3.11+
+## 5. Python 3.11+
 
 Required by `one-ai/service`, `one-mcp`, and `one-doc`.
 
@@ -121,7 +106,7 @@ Check Python (`python3` on macOS / `python` or `py -3` on Windows), `pip`, and `
 
 ---
 
-## 7. Flutter & Dart (Optional)
+## 6. Flutter & Dart (Optional)
 
 Required only for `one-mob` (`sdk: '>=3.2.0 <4.0.0'`).
 
@@ -138,7 +123,7 @@ Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing or
 
 ---
 
-## 8. Helm & kubectl (Optional)
+## 7. Helm & kubectl (Optional)
 
 Required only for `one-charts` template validation.
 
