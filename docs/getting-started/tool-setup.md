@@ -125,19 +125,64 @@ Check Python (`python3` on macOS / `python` or `py -3` on Windows), `pip`, and `
 
 ---
 
-## 6. Flutter & Dart (Optional)
+## 6. Mobile Tools (`one-mob`, Optional)
 
-Required only for `one-mob` (`sdk: '>=3.2.0 <4.0.0'`).
+Required only for building and running `one-mob` (`sdk: '>=3.2.0 <4.0.0'`).
+
+**All-in-One Mobile Prompt:**
+
+```text
+Check all mobile development tools for `one-mob` on my OS (macOS / Windows):
+1. Flutter & Dart SDK (`flutter --version`, `dart --version`, Dart >=3.2.0 <4.0.0)
+2. Android Studio / Android SDK, platform-tools (`adb version`), JDK (`java -version`), and accepted Android licenses (`flutter doctor --android-licenses`)
+3. On macOS only: Xcode (`xcodebuild -version`) and CocoaPods (`pod --version`)
+
+Run `flutter doctor -v`, guide me through installing or fixing any missing mobile toolchain component for my OS, and verify `flutter doctor` passes for my target platform(s).
+```
+
+### 6.1 Flutter & Dart SDK
 
 ```bash
 flutter --version
 dart --version
+flutter doctor
 ```
 
 **Prompt:**
 
 ```text
-Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing or incomplete for my OS (macOS / Windows), guide me to install and configure Flutter (Dart >=3.2.0 <4.0.0) until `flutter doctor` passes.
+Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing, guide me to install Flutter (Dart >=3.2.0 <4.0.0) for my OS (macOS Homebrew / Windows winget or ZIP) and add it to PATH.
+```
+
+### 6.2 Android Studio, Android SDK & JDK
+
+Required for Android builds and emulators on **macOS** and **Windows**.
+
+```bash
+java -version
+adb version
+flutter doctor --android-licenses
+```
+
+**Prompt:**
+
+```text
+Check `java -version`, `adb version`, and `flutter doctor` Android toolchain status. Help me install Android Studio + Android SDK + Command-line Tools for my OS (macOS / Windows), set `ANDROID_HOME` if needed, and accept licenses via `flutter doctor --android-licenses`.
+```
+
+### 6.3 Xcode & CocoaPods (macOS Only)
+
+Required for iOS builds and simulators (`one-mob/ios/Podfile`).
+
+```bash
+xcodebuild -version
+pod --version
+```
+
+**Prompt:**
+
+```text
+On macOS, check `xcodebuild -version`, `xcode-select -p`, and `pod --version` (CocoaPods). If missing or misconfigured, guide me to install Xcode Command Line Tools, run `sudo xcodebuild -runFirstLaunch`, and install CocoaPods (`brew install cocoapods`), then verify `flutter doctor` shows Xcode and CocoaPods ready.
 ```
 
 ---
