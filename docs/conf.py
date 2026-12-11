@@ -1,6 +1,8 @@
 # Configuration file for the Sphinx documentation builder.
 # https://www.sphinx-doc.org/en/master/usage/configuration.html
 
+import os
+
 project = "one Platform"
 copyright = "2026, k2hvn"
 author = "k2hvn"
@@ -43,6 +45,9 @@ html_context = {
     "display_github": True,
     "github_user": "k2hvn",
     "github_repo": "one-doc",
-    "github_version": "init",
+    "github_version": os.environ.get(
+        "READTHEDOCS_GIT_IDENTIFIER",
+        os.environ.get("GITHUB_REF_NAME", "init"),
+    ),
     "conf_py_path": "/docs/",
 }
