@@ -6,6 +6,25 @@ Install and verify each required tool **one by one**. Copy a prompt into your AI
 
 ---
 
+## All-in-One Setup (Mandatory Tools)
+
+Use this single prompt to check, install, and verify all **mandatory** tools (`git`, `gh`, Docker + Compose, Go `1.27.x` + `make` + Poppler, Node.js `26.x`, Python `3.14` / `>=3.11`) on **macOS** or **Windows**.
+
+**Prompt:**
+
+```text
+Check all mandatory tools for the `one` platform on my OS (macOS / Windows):
+1. Git (`git --version`) & GitHub CLI (`gh --version`), plus `git config user.name` and `user.email`
+2. Docker & Docker Compose v2 (`docker --version`, `docker compose version`, `docker info`)
+3. Go 1.27.x (`go version`), `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pdfimages`)
+4. Node.js >=26 <27 (`node -v`, `npm -v`)
+5. Python >=3.11 (3.14 recommended), `pip`, and `venv`
+
+For each missing or out-of-range tool, give or run the exact install command for my OS (Homebrew on macOS / winget, choco, or fnm on Windows), then re-verify all commands succeed. Do not install PostgreSQL or Redis locally, and do not print any tokens or secrets.
+```
+
+---
+
 ## 1. Git & GitHub CLI (`gh`)
 
 Required by all repositories.
