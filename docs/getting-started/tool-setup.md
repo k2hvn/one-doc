@@ -116,7 +116,7 @@ python --version; python -m pip --version
 **Prompt:**
 
 ```text
-Check Python (`python3` on macOS / `python` or `py -3` on Windows), `pip`, and `venv`. `one-ai/service` and `one-mcp` require Python >=3.11 (3.12 recommended). Install Python 3.12 if missing or older, then verify.
+Check Python (`python3` on macOS / `python` or `py -3` on Windows), `pip`, and `venv`. `one-ai/service` and `one-mcp` require Python >=3.11 (3.14 recommended). Install Python 3.14 if missing or older, then verify.
 ```
 
 ---
