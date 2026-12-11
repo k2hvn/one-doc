@@ -46,9 +46,3 @@ a:hover {
 .wy-menu-vertical li.on a {
   color: #605dff;
 }
-
-.wy-side-nav-search > a img.logo {
-  max-height: 36px;
-  width: auto;
-  margin-bottom: 6px;
-}

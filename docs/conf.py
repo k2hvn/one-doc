@@ -8,6 +8,7 @@ author = "k2hvn"
 extensions = [
     "myst_parser",
     "sphinxcontrib.mermaid",
+    "sphinx_copybutton",
 ]
 
 myst_enable_extensions = [
@@ -22,6 +23,7 @@ source_suffix = {
 master_doc = "index"
 exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
+pygments_style = "default"
 html_theme = "sphinx_rtd_theme"
 html_theme_options = {
     "logo_only": False,
@@ -34,8 +36,6 @@ html_theme_options = {
     "titles_only": False,
 }
 
-html_logo = "assets/logo-icon.svg"
-html_favicon = "assets/logo-icon.svg"
 html_static_path = ["_static"]
 html_css_files = ["one-rtd.css"]
 

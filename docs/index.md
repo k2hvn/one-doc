@@ -1,20 +1,20 @@
 # one Platform Documentation
 
-Welcome to **`one-doc`**, the dedicated documentation site for the **`one` platform** — a multi-repository platform covering web, mobile, API, AI orchestration, durable job queues, MCP tooling, and Kubernetes deployment.
+Documentation for the **`one` platform** — a multi-repository system covering web, mobile, API, AI orchestration, durable queues, MCP tooling, and Kubernetes deployment.
 
-## Platform Repositories
+## Repositories
 
-| Repository | Stack | Purpose | Default Branch |
+| Repository | Stack | Purpose | Branch |
 | :--- | :--- | :--- | :--- |
-| `one-api` | Go (`1.27.3`) | Core REST API, auth, business logic, WebRTC/LiveKit & Queue callbacks | `master` |
-| `one-web` | Next.js + React + MUI (`Node >=26 <27`) | Web portal for learners, instructors, and admins | `master` |
-| `one-mob` | Flutter + Riverpod (`Dart >=3.2.0 <4.0.0`) | Cross-platform mobile app | `master` |
-| `one-ai` | Python (`>=3.11`) | AI agent orchestration (`service/`) and interview agent (`service/interview_agent/`) | `init` |
-| `one-mcp` | Python (`>=3.11`) | Model Context Protocol (MCP) server for platform tools | `master` |
-| `one-queue` | Go (`1.26.0`) | Durable jobs, batches, cron, broker, and DLQ service | `master` |
-| `one-cli` | Go (`1.24`) | Command-line interface for platform operations | `master` |
-| `one-charts` | Helm | Kubernetes Helm charts (`charts/one`) for `sit` and `prod` | `init` |
-| `one-doc` | Sphinx (`sphinx_rtd_theme`) | Platform documentation (Read the Docs & GitHub Pages) | `init` |
+| `one-api` | Go `1.27.3` | REST API, auth, WebRTC/LiveKit & Queue callbacks | `master` |
+| `one-web` | Next.js + React + MUI (`Node >=26 <27`) | Web portal | `master` |
+| `one-mob` | Flutter (`Dart >=3.2.0 <4.0.0`) | Mobile app | `master` |
+| `one-ai` | Python `>=3.11` | AI orchestration (`service/`) & interview agent | `init` |
+| `one-mcp` | Python `>=3.11` | MCP server for platform tools | `master` |
+| `one-queue` | Go `1.26.0` | Durable jobs, batches, cron, broker & DLQ | `master` |
+| `one-cli` | Go `1.24` | Platform CLI | `master` |
+| `one-charts` | Helm | Kubernetes charts (`charts/one`) | `init` |
+| `one-doc` | Sphinx (`sphinx_rtd_theme`) | Platform documentation | `init` |
 
 ```{toctree}
 :maxdepth: 2

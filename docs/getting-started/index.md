@@ -1,33 +1,30 @@
 # Getting Started
 
-This guide walks you through preparing your local machine and running the **`one` platform** locally.
+Prepare your local environment and run the **`one` platform** locally.
 
-## How the Workspace Is Organized
+## Workspace Layout
 
-Each `one` component is an independent Git repository checked out **side-by-side** under a single workspace root directory (for example, `~/one/`):
+Clone each repository side-by-side under one root directory (e.g., `~/one/`):
 
 ```text
 one/
-├── .env                  # Local environment configuration (never committed)
-├── docker-compose.yml    # Full local stack orchestration
-├── build.sh / build.ps1  # Build and deploy helper scripts
-├── one-ai/               # Python AI service & interview agent + workspace root files
-├── one-api/              # Go backend API
-├── one-web/              # Next.js web application
-├── one-mob/              # Flutter mobile application
-├── one-mcp/              # MCP server
-├── one-queue/            # Durable job queue service
-├── one-cli/              # Platform CLI
-└── one-doc/              # This documentation repository
+├── .env                  # Local env vars (never committed)
+├── docker-compose.yml    # Full local stack
+├── build.sh / build.ps1  # Build & deploy scripts
+├── one-ai/
+├── one-api/
+├── one-web/
+├── one-mob/
+├── one-mcp/
+├── one-queue/
+├── one-cli/
+└── one-doc/
 ```
 
-## Two Ways to Run Locally
+## Run Modes
 
-1. **Full Stack via Docker Compose (Recommended first run)**
-   Runs `redis`, `api`, `mcp`, `ai`, `ai-worker`, `web`, `livekit`, `interview-agent`, `queue`, and `queue-worker` together with health checks and internal networking.
-   - **Minimum tools needed**: **Git**, **Docker & Docker Compose**, and an external or local **PostgreSQL** + **Keycloak** + **Judge0** endpoint configured in `.env`.
-2. **Native Service Development (Fast edit-reload loop)**
-   Run infrastructure (`redis`, `livekit`, etc.) in Docker and run the service you are actively developing natively (Go for `one-api`/`one-queue`/`one-cli`, Node.js for `one-web`, Python for `one-ai`/`one-mcp`, Flutter for `one-mob`).
+1. **Docker Compose (Full Stack)**: Runs `redis`, `api`, `mcp`, `ai`, `ai-worker`, `web`, `livekit`, `interview-agent`, `queue`, and `queue-worker` together.
+2. **Native Dev**: Run backing services in Docker and launch only the service you are editing directly on your host.
 
 ```{toctree}
 :maxdepth: 2

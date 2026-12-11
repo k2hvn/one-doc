@@ -1,12 +1,10 @@
 # Run Platform Locally
 
-After installing the required tools from [Tool Setup](tool-setup.md), follow these steps to clone the repositories, configure environment variables, and run the `one` platform on your machine.
+After completing [Tool Setup](tool-setup.md), clone the repositories, configure `.env`, and start the local stack.
 
 ---
 
-## 1. Clone Component Repositories
-
-Create a workspace root directory (for example, `~/one`) and clone the component repositories side-by-side:
+## 1. Clone Repositories
 
 ```bash
 mkdir -p ~/one && cd ~/one
@@ -21,86 +19,83 @@ git clone https://github.com/k2hvn/one-mob.git
 git clone https://github.com/k2hvn/one-doc.git
 ```
 
-**Workspace Setup Prompt (Clone & Verify):**
+**Prompt:**
 
 ```text
-In my workspace root directory, verify which `one-*` repositories (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) are already cloned, clone any missing ones from `https://github.com/k2hvn/<repo>.git`, and confirm each repo is on its default branch (`init` for `one-ai` and `one-doc`, `master` for the rest).
+In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git`, and confirm each is on its default branch (`init` for `one-ai` and `one-doc`, `master` for the rest).
 ```
 
 ---
 
 ## 2. Configure `.env`
 
-`docker-compose.yml` reads environment variables from `.env` in the workspace root. Never commit `.env` or print secret values.
-
-Required variables in `.env` include:
+Create `.env` in the workspace root (never commit or print secrets):
 
 | Variable | Purpose |
 | :--- | :--- |
-| `REDIS_PASSWORD` | Password for the local `redis` container |
-| `DB_HOST`, `DB_PORT` | PostgreSQL host and port (default `5432`) plus DB credentials used by `one-api` |
+| `REDIS_PASSWORD` | Password for local `redis` |
+| `DB_HOST`, `DB_PORT` | PostgreSQL host and port (`5432`) |
 | `KEYCLOAK_URL` | OIDC / Keycloak issuer URL |
-| `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS` | Code execution sandbox configuration |
-| `FILE_ENCRYPTION_KEY` | Encryption key for stored files in `one-api` |
-| `AI_SERVICE_TOKEN` | Shared internal service token (defaults to `dev-ai-service-token` in Compose) |
-| `WEB_ORIGIN` | Allowed web origin (e.g. `http://localhost:8001` or `http://localhost:3001`) |
+| `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS` | Code execution sandbox |
+| `FILE_ENCRYPTION_KEY` | File encryption key for `one-api` |
+| `AI_SERVICE_TOKEN` | Internal service token (default: `dev-ai-service-token`) |
+| `WEB_ORIGIN` | Allowed origin (e.g. `http://localhost:8001`) |
 
-**Env Check Prompt (Safe Verification):**
+**Prompt:**
 
 ```text
-Without printing any secret values or full `.env` contents, check whether `.env` exists at the workspace root and verify that all required keys referenced by `docker-compose.yml` (`REDIS_PASSWORD`, `DB_HOST`, `KEYCLOAK_URL`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS`, `FILE_ENCRYPTION_KEY`) are defined and non-empty. List only the names of any missing keys.
+Without printing any secret values, check if `.env` exists at the workspace root and verify all required keys (`REDIS_PASSWORD`, `DB_HOST`, `KEYCLOAK_URL`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS`, `FILE_ENCRYPTION_KEY`) are set and non-empty. List only missing key names.
 ```
 
 ---
 
-## 3. Start the Full Stack with Docker Compose
-
-From the workspace root (`~/one`):
+## 3. Start Full Stack (Docker Compose)
 
 ```bash
 docker compose up -d --build
 ```
 
-Or using the root helper script:
+Or via the root script:
 
 ```bash
 ./build.sh --compose-only
 ```
 
-### Local Service Ports & Health Checks
+### Ports & Health Checks
 
-| Service | Host Port | Health / Entrypoint |
+| Service | Port | Endpoint |
 | :--- | :--- | :--- |
 | `one-web` | `8001` | `http://localhost:8001` |
 | `one-api` | `8090` | `http://localhost:8090/health` |
 | `one-mcp` | `8096` | `http://localhost:8096/health` |
 | `one-queue` | `8097` | `http://localhost:8097/health` |
 | `livekit` | `17880` | `http://localhost:17880/` |
-| `one-ai` | `8095` (internal) | Container healthcheck on `http://localhost:8095/health` |
-
-Check container status and logs:
+| `one-ai` | `8095` (internal) | `http://localhost:8095/health` |
 
 ```bash
 docker compose ps
 docker compose logs -f api web
 ```
 
+**Prompt:**
+
+```text
+Start the `one` platform locally with `docker compose up -d --build`, check `8090/health`, `8096/health`, `8097/health`, and `8001`, and summarize any errors from `docker compose logs` without printing secrets.
+```
+
 ---
 
-## 4. Run Individual Services Natively (Dev Mode)
+## 4. Run Individual Services Natively
 
-When actively editing a single component, you can run its dev server directly on your host:
-
-### `one-web` (Next.js)
+### `one-web`
 
 ```bash
 cd one-web
 npm ci
 npm run dev
-# Runs on http://localhost:3001
 ```
 
-### `one-api` (Go)
+### `one-api`
 
 ```bash
 cd one-api
@@ -108,14 +103,14 @@ make build
 go test ./...
 ```
 
-### `one-queue` & `one-cli` (Go)
+### `one-queue` & `one-cli`
 
 ```bash
 cd one-queue && go vet ./... && go test ./...
 cd ../one-cli && go vet ./... && go test ./... && go build -o /dev/null .
 ```
 
-### `one-mcp` & `one-ai` (Python)
+### `one-mcp` & `one-ai`
 
 ```bash
 cd one-mcp && python3 -m unittest discover -s tests -v
@@ -123,17 +118,11 @@ cd ../one-ai && python3 -m compileall -q service/src service/interview_agent
 python3 -m unittest discover -s service/tests -v
 ```
 
-### `one-mob` (Flutter)
+### `one-mob`
 
 ```bash
 cd one-mob
 flutter pub get
 flutter analyze
 flutter test
-```
-
-**Local Run Prompt:**
-
-```text
-Help me start the `one` platform locally using `docker compose up -d --build` (or start only the specific service I am working on), then verify the health endpoints (`8090/health`, `8096/health`, `8097/health`, and `8001`) and summarize any errors from `docker compose logs` without printing secrets.
 ```

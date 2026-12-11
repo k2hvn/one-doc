@@ -1,27 +1,27 @@
-# Platform Architecture Overview
+# Platform Architecture
 
-The `one` platform is structured as a set of focused repositories that communicate through a unified Go API (`one-api`), durable queues (`one-queue`), MCP tooling (`one-mcp`), and Python AI orchestration (`one-ai/service`).
+The `one` platform connects web and mobile clients to a unified Go API (`one-api`), durable queues (`one-queue`), MCP tooling (`one-mcp`), and Python AI orchestration (`one-ai/service`).
 
-## High-Level Topology
+## Topology
 
 ```{mermaid}
 flowchart LR
-    Web["one-web (Next.js :8001)"] --> API["one-api (Go REST API :8090)"]
+    Web["one-web (Next.js :8001)"] --> API["one-api (Go :8090)"]
     Mob["one-mob (Flutter)"] --> API
     API --> DB[("PostgreSQL")]
     API --> Redis[("Redis :6379")]
-    API --> Queue["one-queue (Go Jobs :8097)"]
+    API --> Queue["one-queue (Go :8097)"]
     API --> AI["one-ai/service (Python :8095)"]
     API --> LiveKit["LiveKit (WebRTC :17880)"]
-    AI --> MCP["one-mcp (MCP Server :8096)"]
+    AI --> MCP["one-mcp (MCP :8096)"]
     MCP --> API
     Interview["interview-agent (Python)"] --> LiveKit
     Interview --> API
 ```
 
-## Core Design Principles
+## Core Principles
 
-- **Centralized Authorization**: Permissions and ownership (`owner_id`) are enforced in `one-api` middleware and handlers.
-- **Durable Async Work**: Background jobs, retries, cron schedules, and DLQ handling run through `one-queue` rather than ad-hoc timers.
-- **Sandboxed Code Execution**: `one-api` brokers code execution requests to a private Judge0 instance; clients never call Judge0 directly.
-- **AI Auditability**: Agent prompts and outputs are routed through `one-ai/service` and tracked via AI Central Audit.
+- **Centralized Authorization**: Permissions and `owner_id` checks are enforced in `one-api`.
+- **Durable Async Work**: Background jobs, retries, cron, and DLQ run through `one-queue`.
+- **Sandboxed Code Execution**: `one-api` brokers code runs to a private Judge0 instance.
+- **AI Auditability**: Agent prompts and outputs are routed through `one-ai/service` and logged in AI Central Audit.

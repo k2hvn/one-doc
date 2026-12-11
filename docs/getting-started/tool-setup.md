@@ -1,172 +1,131 @@
-# Tool Setup (Step-by-Step Prompts)
+# Tool Setup
 
-Use this page to check and install each required tool **one by one**. Every tool includes:
-
-- **Why it is needed** and the target version used by the `one` repositories.
-- **Quick verification command** to run in your terminal.
-- **Copy-pasteable Setup Prompt** you can give to your AI assistant (Antigravity, Copilot, Claude, etc.) to inspect your OS, install or upgrade that specific tool safely, and verify it works.
-
-```{tip}
-Work through the tools in order. Copy **one prompt at a time** into your AI assistant, wait until the verification command succeeds, and then move to the next tool.
-```
+Install and verify each required tool **one by one**. Copy a prompt into your AI assistant or run the check command directly.
 
 ---
 
 ## 1. Git & GitHub CLI (`gh`)
 
-- **Required by**: All repositories (`one-ai`, `one-api`, `one-web`, `one-mob`, `one-mcp`, `one-queue`, `one-cli`, `one-charts`, `one-doc`)
-- **Quick check**:
-  ```bash
-  git --version && gh --version
-  ```
+Required by all repositories.
 
-**Setup Prompt (Tool 1 — Git & GitHub CLI):**
+```bash
+git --version && gh --version
+```
+
+**Prompt:**
 
 ```text
-Check if `git` and GitHub CLI (`gh`) are installed on my machine and print their versions.
-If either is missing, give me or run the exact install command for my OS (macOS Homebrew / Linux apt / Windows winget).
-Then verify `git --version` and `gh --version` succeed, and check that `git config user.name` and `git config user.email` are configured (prompting me if they are empty).
-Do not print any tokens or secrets.
+Check if `git` and `gh` are installed and print their versions. If missing, give or run the install command for my OS, verify both commands succeed, and check `git config user.name` and `git config user.email`. Do not print any tokens or secrets.
 ```
 
 ---
 
 ## 2. Docker & Docker Compose
 
-- **Required by**: Local full-stack orchestration (`docker-compose.yml`), container builds, and `build.sh` / `build.ps1`
-- **Quick check**:
-  ```bash
-  docker --version && docker compose version && docker info >/dev/null
-  ```
+Required for `docker-compose.yml` and container builds.
 
-**Setup Prompt (Tool 2 — Docker & Docker Compose):**
+```bash
+docker --version && docker compose version && docker info >/dev/null
+```
+
+**Prompt:**
 
 ```text
-Check if Docker and Docker Compose v2 (`docker compose version`) are installed and whether the Docker daemon is running (`docker info`).
-If Docker is missing on my OS, guide me to install Docker Desktop (or OrbStack on macOS / Docker Engine + Compose plugin on Linux) and start the daemon.
-Once running, verify with `docker --version`, `docker compose version`, and `docker run --rm hello-world`.
+Check if Docker and Docker Compose v2 (`docker compose version`) are installed and the daemon is running (`docker info`). If missing, guide me to install and start Docker for my OS, then verify with `docker run --rm hello-world`.
 ```
 
 ---
 
-## 3. PostgreSQL & Redis (Local Data Stores)
+## 3. PostgreSQL & Redis
 
-- **Required by**: `one-api` (PostgreSQL `v14+` recommended; Redis `v6+` — Docker Compose provides `redis:7-alpine` automatically, while `DB_HOST` points to your PostgreSQL instance)
-- **Quick check**:
-  ```bash
-  psql --version && redis-cli --version
-  ```
+Required by `one-api` (PostgreSQL `14+`; Docker Compose runs `redis:7-alpine`).
 
-**Setup Prompt (Tool 3 — PostgreSQL & Redis):**
+```bash
+psql --version && redis-cli --version
+```
+
+**Prompt:**
 
 ```text
-Check if PostgreSQL client/server (`psql`, `postgres`) v14+ and Redis (`redis-cli`) are available on my machine.
-Note that `docker-compose.yml` already runs `redis:7-alpine`, so I primarily need PostgreSQL 14+ (either installed locally or running in a Docker container) and `psql` CLI for migrations/testing.
-Help me install PostgreSQL 14+ for my OS if missing, start the service, and verify I can connect with `psql`.
+Check if PostgreSQL (`psql`, `postgres`) 14+ and `redis-cli` are installed. Note `docker-compose.yml` provides `redis:7-alpine`, so I mainly need PostgreSQL 14+ and `psql`. Install and start PostgreSQL for my OS if missing, then verify `psql` connects.
 ```
 
 ---
 
 ## 4. Go, Make & Poppler
 
-- **Required by**:
-  - `one-api` (`go 1.27.0` / toolchain `go1.27.3`, `make`, plus **Poppler** `pdftotext`, `pdftohtml`, `pdfimages` for PDF imports)
-  - `one-queue` (`go 1.26.0`)
-  - `one-cli` (`go 1.24`)
-- **Quick check**:
-  ```bash
-  go version && make --version && which pdftotext pdftohtml pdfimages
-  ```
+Required by `one-api` (`go 1.27.3`, `make`, Poppler for PDF imports), `one-queue` (`go 1.26.0`), and `one-cli` (`go 1.24`).
 
-**Setup Prompt (Tool 4 — Go, Make & Poppler):**
+```bash
+go version && make --version && which pdftotext pdftohtml pdfimages
+```
+
+**Prompt:**
 
 ```text
-Check my installed Go version (`go version`), `make --version`, and Poppler binaries (`pdftotext`, `pdftohtml`, `pdfimages`).
-`one-api/go.mod` targets Go 1.27.0 (toolchain go1.27.3), `one-queue` targets Go 1.26.0, and `one-cli` targets Go 1.24.
-If Go is missing or older than 1.27, install or upgrade Go to 1.27.x for my OS.
-If `make` or Poppler (`poppler` via Homebrew on macOS / `poppler-utils` on Linux) is missing, install them and ensure all binaries are on my PATH.
-Verify all checks pass at the end.
+Check `go version`, `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pdfimages`). Install or upgrade Go to 1.27.x and install `make` and Poppler (`poppler` on macOS / `poppler-utils` on Linux) if missing, then verify all binaries are on PATH.
 ```
 
 ---
 
 ## 5. Node.js & npm
 
-- **Required by**: `one-web` (`engines.node: ">=26 <27"` in `one-web/package.json`)
-- **Quick check**:
-  ```bash
-  node -v && npm -v
-  ```
+Required by `one-web` (`node >=26 <27` in `one-web/package.json`).
 
-**Setup Prompt (Tool 5 — Node.js & npm):**
+```bash
+node -v && npm -v
+```
+
+**Prompt:**
 
 ```text
-Check my Node.js and npm versions (`node -v`, `npm -v`).
-`one-web/package.json` requires Node.js `>=26 <27`.
-If Node.js is missing or outside `>=26 <27`, help me install Node 26 (preferably via `nvm`, `fnm`, or my OS package manager) and switch to it.
-Then verify `node -v` is v26.x and `npm -v` works.
+Check `node -v` and `npm -v`. `one-web` requires Node.js `>=26 <27`. If missing or out of range, install and switch to Node 26 (e.g., via `nvm` or `fnm`), then verify `node -v` and `npm -v`.
 ```
 
 ---
 
 ## 6. Python 3.11+
 
-- **Required by**:
-  - `one-ai/service` and `one-ai/service/interview_agent` (`requires-python >=3.11`)
-  - `one-mcp` (`requires-python >=3.11`)
-  - `one-doc` (Sphinx + `sphinx_rtd_theme` local preview)
-- **Quick check**:
-  ```bash
-  python3 --version && python3 -m pip --version
-  ```
+Required by `one-ai/service`, `one-mcp`, and `one-doc`.
 
-**Setup Prompt (Tool 6 — Python 3.11+):**
+```bash
+python3 --version && python3 -m pip --version
+```
+
+**Prompt:**
 
 ```text
-Check `python3 --version`, `python3 -m pip --version`, and whether `python3 -m venv` works on my machine.
-`one-ai/service` and `one-mcp` require Python >=3.11 (Python 3.12 is recommended and matches Read the Docs).
-If Python is missing or below 3.11, install Python 3.12 for my OS and verify `python3 --version` and `pip` work.
+Check `python3 --version`, `python3 -m pip --version`, and `python3 -m venv`. `one-ai/service` and `one-mcp` require Python >=3.11 (3.12 recommended). Install Python 3.12 if missing or older, then verify.
 ```
 
 ---
 
-## 7. Flutter & Dart (Optional — Mobile App)
+## 7. Flutter & Dart (Optional)
 
-- **Required by**: `one-mob` (`sdk: '>=3.2.0 <4.0.0'` in `one-mob/pubspec.yaml`)
-- **Skip if**: You are not building or testing the mobile app locally.
-- **Quick check**:
-  ```bash
-  flutter --version && dart --version
-  ```
+Required only for `one-mob` (`sdk: '>=3.2.0 <4.0.0'`).
 
-**Setup Prompt (Tool 7 — Flutter & Dart):**
+```bash
+flutter --version && dart --version
+```
+
+**Prompt:**
 
 ```text
-Check if Flutter and Dart are installed (`flutter --version`, `dart --version`) and run `flutter doctor`.
-`one-mob/pubspec.yaml` requires Dart SDK `>=3.2.0 <4.0.0`.
-If Flutter is missing or needs toolchain setup (Xcode on macOS / Android SDK / Chrome for web), guide me step-by-step to install and configure it until `flutter doctor` has no blocking errors for my target platform.
+Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing or incomplete for my target platform, guide me to install and configure Flutter (Dart >=3.2.0 <4.0.0) until `flutter doctor` passes.
 ```
 
 ---
 
-## 8. Helm & kubectl (Optional — Kubernetes Charts)
+## 8. Helm & kubectl (Optional)
 
-- **Required by**: `one-charts` chart linting and template validation
-- **Skip if**: You are only running services locally and not working on Kubernetes charts.
-- **Quick check**:
-  ```bash
-  helm version && kubectl version --client
-  ```
+Required only for `one-charts` template validation.
 
-**Setup Prompt (Tool 8 — Helm & kubectl):**
-
-```text
-Check if `helm` and `kubectl` are installed (`helm version`, `kubectl version --client`).
-If either is missing, install them for my OS and verify both commands succeed.
+```bash
+helm version && kubectl version --client
 ```
 
----
+**Prompt:**
 
-## Next Step
-
-Once your required tools are verified, continue to [Run Platform Locally](run-local.md) to clone the repositories, configure `.env`, and start the local stack.
+```text
+Check if `helm` and `kubectl` are installed (`helm version`, `kubectl version --client`). Install any missing tool for my OS and verify both succeed.
+```
