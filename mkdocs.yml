@@ -1,0 +1,63 @@
+site_name: one Platform Documentation
+site_description: Official documentation for the one platform — architecture, local setup, services, and operations.
+site_url: https://k2hvn.github.io/one-doc/
+repo_url: https://github.com/k2hvn/one-doc
+repo_name: k2hvn/one-doc
+edit_uri: edit/init/docs/
+
+strict: true
+
+theme:
+  name: material
+  language: en
+  features:
+    - navigation.tabs
+    - navigation.sections
+    - navigation.expand
+    - navigation.top
+    - search.suggest
+    - search.highlight
+    - content.code.copy
+    - content.action.edit
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-7
+        name: Switch to dark mode
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: indigo
+      accent: teal
+      toggle:
+        icon: material/brightness-4
+        name: Switch to light mode
+
+markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.inlinehilite
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - toc:
+      permalink: true
+
+nav:
+  - Home: index.md
+  - Getting Started:
+      - Overview: getting-started/index.md
+      - Tool Setup (Step-by-Step Prompts): getting-started/tool-setup.md
+      - Run Platform Locally: getting-started/run-local.md
+  - Architecture:
+      - Platform Overview: architecture/index.md
+  - Contributing: contributing.md
