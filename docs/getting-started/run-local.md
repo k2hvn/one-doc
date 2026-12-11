@@ -11,14 +11,14 @@ After completing [Tool Setup](tool-setup.md), clone the repositories, configure 
 ```bash
 mkdir -p ~/one && cd ~/one
 
-git clone https://github.com/k2hvn/one-ai.git
-git clone https://github.com/k2hvn/one-api.git
-git clone https://github.com/k2hvn/one-web.git
-git clone https://github.com/k2hvn/one-mcp.git
-git clone https://github.com/k2hvn/one-queue.git
-git clone https://github.com/k2hvn/one-cli.git
-git clone https://github.com/k2hvn/one-mob.git
-git clone https://github.com/k2hvn/one-doc.git
+git clone -b init https://github.com/k2hvn/one-ai.git
+git clone -b init https://github.com/k2hvn/one-api.git
+git clone -b init https://github.com/k2hvn/one-web.git
+git clone -b init https://github.com/k2hvn/one-mcp.git
+git clone -b init https://github.com/k2hvn/one-queue.git
+git clone -b init https://github.com/k2hvn/one-cli.git
+git clone -b init https://github.com/k2hvn/one-mob.git
+git clone -b init https://github.com/k2hvn/one-doc.git
 ```
 
 **Windows (PowerShell):**
@@ -27,20 +27,20 @@ git clone https://github.com/k2hvn/one-doc.git
 New-Item -ItemType Directory -Force -Path "$HOME\one" | Out-Null
 Set-Location "$HOME\one"
 
-git clone https://github.com/k2hvn/one-ai.git
-git clone https://github.com/k2hvn/one-api.git
-git clone https://github.com/k2hvn/one-web.git
-git clone https://github.com/k2hvn/one-mcp.git
-git clone https://github.com/k2hvn/one-queue.git
-git clone https://github.com/k2hvn/one-cli.git
-git clone https://github.com/k2hvn/one-mob.git
-git clone https://github.com/k2hvn/one-doc.git
+git clone -b init https://github.com/k2hvn/one-ai.git
+git clone -b init https://github.com/k2hvn/one-api.git
+git clone -b init https://github.com/k2hvn/one-web.git
+git clone -b init https://github.com/k2hvn/one-mcp.git
+git clone -b init https://github.com/k2hvn/one-queue.git
+git clone -b init https://github.com/k2hvn/one-cli.git
+git clone -b init https://github.com/k2hvn/one-mob.git
+git clone -b init https://github.com/k2hvn/one-doc.git
 ```
 
 **Prompt:**
 
 ```text
-In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git`, and confirm each is on its default branch (`init` for `one-ai` and `one-doc`, `master` for the rest).
+In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git` on the `init` branch, and fetch/checkout `init` in each repository.
 ```
 
 ---
