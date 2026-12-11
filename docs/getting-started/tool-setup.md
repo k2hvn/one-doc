@@ -1,6 +1,6 @@
 # Tool Setup
 
-Install and verify each required tool **one by one**. Copy a prompt into your AI assistant or run the check command directly.
+Install and verify each required tool **one by one**. Copy a prompt into your AI assistant or run the check command directly (works on **macOS** and **Windows**).
 
 ---
 
@@ -9,13 +9,14 @@ Install and verify each required tool **one by one**. Copy a prompt into your AI
 Required by all repositories.
 
 ```bash
-git --version && gh --version
+git --version
+gh --version
 ```
 
 **Prompt:**
 
 ```text
-Check if `git` and `gh` are installed and print their versions. If missing, give or run the install command for my OS, verify both commands succeed, and check `git config user.name` and `git config user.email`. Do not print any tokens or secrets.
+Check if `git` and `gh` are installed and print their versions. If missing, give or run the install command for my OS (macOS Homebrew / Windows winget), verify both commands succeed, and check `git config user.name` and `git config user.email`. Do not print any tokens or secrets.
 ```
 
 ---
@@ -25,13 +26,15 @@ Check if `git` and `gh` are installed and print their versions. If missing, give
 Required for `docker-compose.yml` and container builds.
 
 ```bash
-docker --version && docker compose version && docker info >/dev/null
+docker --version
+docker compose version
+docker info
 ```
 
 **Prompt:**
 
 ```text
-Check if Docker and Docker Compose v2 (`docker compose version`) are installed and the daemon is running (`docker info`). If missing, guide me to install and start Docker for my OS, then verify with `docker run --rm hello-world`.
+Check if Docker and Docker Compose v2 (`docker compose version`) are installed and the daemon is running (`docker info`). If missing, guide me to install and start Docker Desktop (or OrbStack on macOS), then verify with `docker run --rm hello-world`.
 ```
 
 ---
@@ -41,13 +44,14 @@ Check if Docker and Docker Compose v2 (`docker compose version`) are installed a
 Required by `one-api` (PostgreSQL `14+`; Docker Compose runs `redis:7-alpine`).
 
 ```bash
-psql --version && redis-cli --version
+psql --version
+redis-cli --version
 ```
 
 **Prompt:**
 
 ```text
-Check if PostgreSQL (`psql`, `postgres`) 14+ and `redis-cli` are installed. Note `docker-compose.yml` provides `redis:7-alpine`, so I mainly need PostgreSQL 14+ and `psql`. Install and start PostgreSQL for my OS if missing, then verify `psql` connects.
+Check if PostgreSQL (`psql`, `postgres`) 14+ and `redis-cli` are installed. Note `docker-compose.yml` provides `redis:7-alpine`, so I mainly need PostgreSQL 14+ and `psql`. Install and start PostgreSQL for my OS (macOS / Windows) if missing, then verify `psql` connects.
 ```
 
 ---
@@ -56,14 +60,22 @@ Check if PostgreSQL (`psql`, `postgres`) 14+ and `redis-cli` are installed. Note
 
 Required by `one-api` (`go 1.27.3`, `make`, Poppler for PDF imports), `one-queue` (`go 1.26.0`), and `one-cli` (`go 1.24`).
 
+**macOS (zsh/bash):**
+
 ```bash
 go version && make --version && which pdftotext pdftohtml pdfimages
+```
+
+**Windows (PowerShell):**
+
+```powershell
+go version; make --version; where.exe pdftotext pdftohtml pdfimages
 ```
 
 **Prompt:**
 
 ```text
-Check `go version`, `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pdfimages`). Install or upgrade Go to 1.27.x and install `make` and Poppler (`poppler` on macOS / `poppler-utils` on Linux) if missing, then verify all binaries are on PATH.
+Check `go version`, `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pdfimages`). Install or upgrade Go to 1.27.x and install `make` and Poppler (`brew install poppler` on macOS / `winget` or `choco` on Windows) if missing, then verify all binaries are on PATH.
 ```
 
 ---
@@ -73,13 +85,14 @@ Check `go version`, `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pd
 Required by `one-web` (`node >=26 <27` in `one-web/package.json`).
 
 ```bash
-node -v && npm -v
+node -v
+npm -v
 ```
 
 **Prompt:**
 
 ```text
-Check `node -v` and `npm -v`. `one-web` requires Node.js `>=26 <27`. If missing or out of range, install and switch to Node 26 (e.g., via `nvm` or `fnm`), then verify `node -v` and `npm -v`.
+Check `node -v` and `npm -v`. `one-web` requires Node.js `>=26 <27`. If missing or out of range, install and switch to Node 26 (e.g., via `nvm` / `fnm` on macOS or `nvm-windows` / `fnm` on Windows), then verify `node -v` and `npm -v`.
 ```
 
 ---
@@ -88,14 +101,22 @@ Check `node -v` and `npm -v`. `one-web` requires Node.js `>=26 <27`. If missing 
 
 Required by `one-ai/service`, `one-mcp`, and `one-doc`.
 
+**macOS (zsh/bash):**
+
 ```bash
 python3 --version && python3 -m pip --version
+```
+
+**Windows (PowerShell):**
+
+```powershell
+python --version; python -m pip --version
 ```
 
 **Prompt:**
 
 ```text
-Check `python3 --version`, `python3 -m pip --version`, and `python3 -m venv`. `one-ai/service` and `one-mcp` require Python >=3.11 (3.12 recommended). Install Python 3.12 if missing or older, then verify.
+Check Python (`python3` on macOS / `python` or `py -3` on Windows), `pip`, and `venv`. `one-ai/service` and `one-mcp` require Python >=3.11 (3.12 recommended). Install Python 3.12 if missing or older, then verify.
 ```
 
 ---
@@ -105,13 +126,14 @@ Check `python3 --version`, `python3 -m pip --version`, and `python3 -m venv`. `o
 Required only for `one-mob` (`sdk: '>=3.2.0 <4.0.0'`).
 
 ```bash
-flutter --version && dart --version
+flutter --version
+dart --version
 ```
 
 **Prompt:**
 
 ```text
-Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing or incomplete for my target platform, guide me to install and configure Flutter (Dart >=3.2.0 <4.0.0) until `flutter doctor` passes.
+Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing or incomplete for my OS (macOS / Windows), guide me to install and configure Flutter (Dart >=3.2.0 <4.0.0) until `flutter doctor` passes.
 ```
 
 ---
@@ -121,11 +143,12 @@ Check `flutter --version`, `dart --version`, and `flutter doctor`. If missing or
 Required only for `one-charts` template validation.
 
 ```bash
-helm version && kubectl version --client
+helm version
+kubectl version --client
 ```
 
 **Prompt:**
 
 ```text
-Check if `helm` and `kubectl` are installed (`helm version`, `kubectl version --client`). Install any missing tool for my OS and verify both succeed.
+Check if `helm` and `kubectl` are installed (`helm version`, `kubectl version --client`). Install any missing tool for my OS (macOS / Windows) and verify both succeed.
 ```

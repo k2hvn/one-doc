@@ -6,8 +6,26 @@ After completing [Tool Setup](tool-setup.md), clone the repositories, configure 
 
 ## 1. Clone Repositories
 
+**macOS (zsh/bash):**
+
 ```bash
 mkdir -p ~/one && cd ~/one
+
+git clone https://github.com/k2hvn/one-ai.git
+git clone https://github.com/k2hvn/one-api.git
+git clone https://github.com/k2hvn/one-web.git
+git clone https://github.com/k2hvn/one-mcp.git
+git clone https://github.com/k2hvn/one-queue.git
+git clone https://github.com/k2hvn/one-cli.git
+git clone https://github.com/k2hvn/one-mob.git
+git clone https://github.com/k2hvn/one-doc.git
+```
+
+**Windows (PowerShell):**
+
+```powershell
+New-Item -ItemType Directory -Force -Path "$HOME\one" | Out-Null
+Set-Location "$HOME\one"
 
 git clone https://github.com/k2hvn/one-ai.git
 git clone https://github.com/k2hvn/one-api.git
@@ -51,15 +69,13 @@ Without printing any secret values, check if `.env` exists at the workspace root
 
 ## 3. Start Full Stack (Docker Compose)
 
+Works on both **macOS** and **Windows**:
+
 ```bash
 docker compose up -d --build
 ```
 
-Or via the root script:
-
-```bash
-./build.sh --compose-only
-```
+*(macOS/Linux shortcut: `./build.sh --compose-only`)*
 
 ### Ports & Health Checks
 
@@ -99,23 +115,42 @@ npm run dev
 
 ```bash
 cd one-api
-make build
+go build ./...
 go test ./...
 ```
 
+*(macOS/Linux with `make`: `make build`)*
+
 ### `one-queue` & `one-cli`
+
+**macOS (zsh/bash):**
 
 ```bash
 cd one-queue && go vet ./... && go test ./...
-cd ../one-cli && go vet ./... && go test ./... && go build -o /dev/null .
+cd ../one-cli && go vet ./... && go test ./... && go build .
+```
+
+**Windows (PowerShell):**
+
+```powershell
+cd one-queue; go vet ./...; go test ./...
+cd ..\one-cli; go vet ./...; go test ./...; go build .
 ```
 
 ### `one-mcp` & `one-ai`
 
+**macOS (zsh/bash):**
+
 ```bash
 cd one-mcp && python3 -m unittest discover -s tests -v
-cd ../one-ai && python3 -m compileall -q service/src service/interview_agent
-python3 -m unittest discover -s service/tests -v
+cd ../one-ai && python3 -m compileall -q service/src service/interview_agent && python3 -m unittest discover -s service/tests -v
+```
+
+**Windows (PowerShell):**
+
+```powershell
+cd one-mcp; python -m unittest discover -s tests -v
+cd ..\one-ai; python -m compileall -q service/src service/interview_agent; python -m unittest discover -s service/tests -v
 ```
 
 ### `one-mob`

@@ -4,14 +4,27 @@ Dedicated Sphinx (`sphinx_rtd_theme` + MyST Markdown) documentation repository f
 
 ## Local Preview
 
+**macOS (zsh/bash):**
+
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 sphinx-build -b html -W docs _build/html
+python3 -m http.server -d _build/html 8000
 ```
 
-Open `_build/html/index.html` in your browser (or serve it with `python3 -m http.server -d _build/html 8000`).
+**Windows (PowerShell):**
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt
+sphinx-build -b html -W docs _build/html
+python -m http.server -d _build/html 8000
+```
+
+Open `http://127.0.0.1:8000` in your browser.
 
 ## Publishing & Branch Previews
 
