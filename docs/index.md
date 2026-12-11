@@ -22,5 +22,4 @@ Welcome to **`one-doc`**, the dedicated documentation site for the **`one` platf
 
 getting-started/index
 architecture/index
-contributing
 ```
