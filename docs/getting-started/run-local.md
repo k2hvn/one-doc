@@ -65,10 +65,10 @@ REDIS_PASSWORD=change-me-redis-password
 # Auth (Keycloak OIDC)
 KEYCLOAK_URL=https://auth.example.com
 
-# Code Execution (Private Judge0)
-JUDGE0_URL=http://judge0.internal:2358
-JUDGE0_AUTH_TOKEN=change-me-judge0-token
-JUDGE0_LANGUAGE_IDS=54,62,71,63
+# Code Execution (Optional — Private Judge0)
+# JUDGE0_URL=http://judge0.internal:2358
+# JUDGE0_AUTH_TOKEN=change-me-judge0-token
+# JUDGE0_LANGUAGE_IDS=54,62,71,63
 
 # Security & Internal Services
 FILE_ENCRYPTION_KEY=change-me-32-byte-hex-or-base64-key
@@ -79,7 +79,7 @@ WEB_ORIGIN=http://localhost:8001
 **Prompt:**
 
 ```text
-Without printing any secret values, check if `.env` exists at the workspace root and verify all required keys (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_SSLMODE`, `POSTGRES_DB`, `QUEUE_DB_NAME`, `REDIS_PASSWORD`, `KEYCLOAK_URL`, `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS`, `FILE_ENCRYPTION_KEY`) are set and non-empty. List only missing key names.
+Without printing any secret values, check if `.env` exists at the workspace root and verify all required keys (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_SSLMODE`, `POSTGRES_DB`, `QUEUE_DB_NAME`, `REDIS_PASSWORD`, `KEYCLOAK_URL`, `FILE_ENCRYPTION_KEY`) are set and non-empty. List only missing key names.
 ```
 
 ---
@@ -151,10 +151,10 @@ services:
       DB_PORT: ${DB_PORT:-5432}
       DB_MAX_CONNS: "${DB_MAX_CONNS:-20}"
       KEYCLOAK_URL: ${KEYCLOAK_URL:?Set KEYCLOAK_URL in .env}
-      JUDGE0_URL: ${JUDGE0_URL:?Set a private JUDGE0_URL in .env}
-      JUDGE0_AUTH_TOKEN: ${JUDGE0_AUTH_TOKEN:?Set JUDGE0_AUTH_TOKEN in .env}
+      JUDGE0_URL: ${JUDGE0_URL:-}
+      JUDGE0_AUTH_TOKEN: ${JUDGE0_AUTH_TOKEN:-}
       JUDGE0_AUTH_HEADER: ${JUDGE0_AUTH_HEADER:-X-Auth-Token}
-      JUDGE0_LANGUAGE_IDS: ${JUDGE0_LANGUAGE_IDS:?Set JUDGE0_LANGUAGE_IDS in .env}
+      JUDGE0_LANGUAGE_IDS: ${JUDGE0_LANGUAGE_IDS:-}
       JUDGE0_POLL_INTERVAL: ${JUDGE0_POLL_INTERVAL:-10s}
       NOTIFICATION_WEB_URL: ${WEB_ORIGIN:-http://localhost:8001}
       FILE_ENCRYPTION_KEY: ${FILE_ENCRYPTION_KEY:?Set FILE_ENCRYPTION_KEY in .env}
