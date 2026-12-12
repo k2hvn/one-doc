@@ -47,18 +47,34 @@ In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`,
 
 ## 2. Configure `.env`
 
-Create `.env` in the workspace root (never commit or print secrets):
+Create `.env` in the workspace root from this minimum `.env_sample` (never commit `.env` or real secrets):
 
-| Variable | Purpose |
-| :--- | :--- |
-| `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_SSLMODE` | PostgreSQL connection (`DB_HOST=postgres` in Docker, `DB_PORT=5432`, `DB_SSLMODE=disable` locally) |
-| `POSTGRES_DB`, `QUEUE_DB_NAME` | Database names for `one-api` and `one-queue` |
-| `REDIS_PASSWORD` | Password for local `redis` |
-| `KEYCLOAK_URL` | OIDC / Keycloak issuer URL |
-| `JUDGE0_URL`, `JUDGE0_AUTH_TOKEN`, `JUDGE0_LANGUAGE_IDS` | Code execution sandbox |
-| `FILE_ENCRYPTION_KEY` | File encryption key for `one-api` |
-| `AI_SERVICE_TOKEN` | Internal service token (default: `dev-ai-service-token`) |
-| `WEB_ORIGIN` | Allowed origin (e.g. `http://localhost:8001`) |
+```ini
+# PostgreSQL (matches local docker-compose postgres service)
+DB_HOST=postgres
+DB_PORT=5432
+DB_USER=one
+DB_PASSWORD=change-me-postgres-password
+DB_SSLMODE=disable
+POSTGRES_DB=one
+QUEUE_DB_NAME=one_queue
+
+# Redis
+REDIS_PASSWORD=change-me-redis-password
+
+# Auth (Keycloak OIDC)
+KEYCLOAK_URL=https://auth.example.com
+
+# Code Execution (Private Judge0)
+JUDGE0_URL=http://judge0.internal:2358
+JUDGE0_AUTH_TOKEN=change-me-judge0-token
+JUDGE0_LANGUAGE_IDS=54,62,71,63
+
+# Security & Internal Services
+FILE_ENCRYPTION_KEY=change-me-32-byte-hex-or-base64-key
+AI_SERVICE_TOKEN=dev-ai-service-token
+WEB_ORIGIN=http://localhost:8001
+```
 
 **Prompt:**
 
