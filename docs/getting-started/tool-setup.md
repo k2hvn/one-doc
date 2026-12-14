@@ -92,7 +92,7 @@ Check `go version`, `make --version`, and Poppler (`pdftotext`, `pdftohtml`, `pd
 
 ## 4. Node.js & npm
 
-Required by `one-web` (`node >=26 <27` in `one-web/package.json`).
+Required by `one-web` (`node >=26 <27` in `one-web/package.json`) and `one-test` (Playwright E2E & API suite).
 
 ```bash
 node -v

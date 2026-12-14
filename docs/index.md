@@ -13,6 +13,7 @@ Documentation for the **`one` platform** — a multi-repository system covering 
 | `one-mcp` | Python `>=3.11` | MCP server for platform tools | `master` |
 | `one-queue` | Go `1.26.0` | Durable jobs, batches, cron, broker & DLQ | `master` |
 | `one-cli` | Go `1.24` | Platform CLI | `master` |
+| `one-test` | TypeScript + Playwright + Zod | Multi-env, data-driven E2E & API test suite | `init` |
 | `one-charts` | Helm | Kubernetes charts (`charts/one`) | `init` |
 | `one-doc` | Sphinx (`sphinx_rtd_theme`) | Platform documentation | `init` |
 
@@ -22,4 +23,5 @@ Documentation for the **`one` platform** — a multi-repository system covering 
 
 getting-started/index
 architecture/index
+testing/index
 ```

@@ -18,6 +18,7 @@ git clone -b init https://github.com/k2hvn/one-mcp.git
 git clone -b init https://github.com/k2hvn/one-queue.git
 git clone -b init https://github.com/k2hvn/one-cli.git
 git clone -b init https://github.com/k2hvn/one-mob.git
+git clone -b init https://github.com/k2hvn/one-test.git
 git clone -b init https://github.com/k2hvn/one-doc.git
 ```
 
@@ -34,13 +35,14 @@ git clone -b init https://github.com/k2hvn/one-mcp.git
 git clone -b init https://github.com/k2hvn/one-queue.git
 git clone -b init https://github.com/k2hvn/one-cli.git
 git clone -b init https://github.com/k2hvn/one-mob.git
+git clone -b init https://github.com/k2hvn/one-test.git
 git clone -b init https://github.com/k2hvn/one-doc.git
 ```
 
 **Prompt:**
 
 ```text
-In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git` on the `init` branch, and fetch/checkout `init` in each repository.
+In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-test`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git` on the `init` branch, and fetch/checkout `init` in each repository.
 ```
 
 ---
@@ -523,3 +525,16 @@ flutter pub get
 flutter analyze
 flutter test
 ```
+
+### `one-test`
+
+```bash
+cd one-test
+npm install
+npm run browsers:install
+npm run typecheck
+npm run lint
+npm test -- --env=local --grep=@smoke
+```
+
+*(See [Testing (`one-test`)](../testing/index.md) for multi-environment flags, data-driven datasets, and AI-agent workflows.)*

@@ -17,6 +17,8 @@ flowchart LR
     MCP --> API
     Interview["interview-agent (Python)"] --> LiveKit
     Interview --> API
+    Test["one-test (Playwright)"] -.->|"E2E UI"| Web
+    Test -.->|"API contracts"| API
 ```
 
 ## Core Principles
@@ -25,3 +27,4 @@ flowchart LR
 - **Durable Async Work**: Background jobs, retries, cron, and DLQ run through `one-queue`.
 - **Sandboxed Code Execution**: `one-api` brokers code runs to a private Judge0 instance.
 - **AI Auditability**: Agent prompts and outputs are routed through `one-ai/service` and logged in AI Central Audit.
+- **Multi-Environment Verification**: `one-test` validates `one-web` and `one-api` across `local`, `lan`, `sit`, and `prod` (read-only by default) using data-driven Playwright suites.
