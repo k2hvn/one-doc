@@ -1,30 +1,17 @@
-# Platform Architecture
+# `one` Platform Architecture
 
-The `one` platform connects web and mobile clients to a unified Go API (`one-api`), durable queues (`one-queue`), MCP tooling (`one-mcp`), and Python AI orchestration (`one-ai/service`).
+The **`one` platform** serves as the **AI Factory** (AI Central), providing agent hosting, skills, worker nodes, prompt auditing, external integrations, durable job queues, and project workflow orchestration. Downstream systems such as standalone **LMS** (`lms/`) consume `one` AI agents over HTTP via External Invoke (`/api/v1/ai/external/agents/:slug/invoke`) or A2A (`/api/v1/a2a/agents/:slug`).
 
-## Topology
-
-```{mermaid}
+```mermaid
 flowchart LR
-    Web["one-web (Next.js :8001)"] --> API["one-api (Go :8090)"]
-    Mob["one-mob (Flutter)"] --> API
+    Web["one-web"] --> API["one-api"]
+    Mob["one-mob"] --> API
+    LMS["Standalone LMS (lms/)"] -->|"External Invoke / A2A<br/>X-Agent-API-Key"| API
+    API --> AI["one-ai / one-ai-go"]
+    API --> Queue["one-queue"]
+    AI --> MCP["one-mcp"]
+    AI --> LLM["LLM Providers / CLI"]
     API --> DB[("PostgreSQL")]
-    API --> Redis[("Redis :6379")]
-    API --> Queue["one-queue (Go :8097)"]
-    API --> AI["one-ai/service (Python :8095)"]
-    API --> LiveKit["LiveKit (WebRTC :17880)"]
-    AI --> MCP["one-mcp (MCP :8096)"]
-    MCP --> API
-    Interview["interview-agent (Python)"] --> LiveKit
-    Interview --> API
-    Test["one-test (Playwright)"] -.->|"E2E UI"| Web
-    Test -.->|"API contracts"| API
+    API --> Redis[("Redis")]
+    Queue --> QueueDB[("one_queue DB")]
 ```
-
-## Core Principles
-
-- **Centralized Authorization**: Permissions and `owner_id` checks are enforced in `one-api`.
-- **Durable Async Work**: Background jobs, retries, cron, and DLQ run through `one-queue`.
-- **Sandboxed Code Execution**: `one-api` brokers code runs to a private Judge0 instance.
-- **AI Auditability**: Agent prompts and outputs are routed through `one-ai/service` and logged in AI Central Audit.
-- **Multi-Environment Verification**: `one-test` validates `one-web` and `one-api` across `local`, `lan`, `sit`, and `prod` (read-only by default) using data-driven Playwright suites.
