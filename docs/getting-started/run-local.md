@@ -16,7 +16,6 @@ git clone -b init https://github.com/k2hvn/one-api.git
 git clone -b init https://github.com/k2hvn/one-web.git
 git clone -b init https://github.com/k2hvn/one-mcp.git
 git clone -b init https://github.com/k2hvn/one-queue.git
-git clone -b init https://github.com/k2hvn/one-cli.git
 git clone -b init https://github.com/k2hvn/one-mob.git
 git clone -b init https://github.com/k2hvn/one-test.git
 git clone -b init https://github.com/k2hvn/one-doc.git
@@ -33,7 +32,6 @@ git clone -b init https://github.com/k2hvn/one-api.git
 git clone -b init https://github.com/k2hvn/one-web.git
 git clone -b init https://github.com/k2hvn/one-mcp.git
 git clone -b init https://github.com/k2hvn/one-queue.git
-git clone -b init https://github.com/k2hvn/one-cli.git
 git clone -b init https://github.com/k2hvn/one-mob.git
 git clone -b init https://github.com/k2hvn/one-test.git
 git clone -b init https://github.com/k2hvn/one-doc.git
@@ -42,7 +40,7 @@ git clone -b init https://github.com/k2hvn/one-doc.git
 **Prompt:**
 
 ```text
-In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-cli`, `one-mob`, `one-test`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git` on the `init` branch, and fetch/checkout `init` in each repository.
+In my workspace root, check which `one-*` repos (`one-ai`, `one-api`, `one-web`, `one-mcp`, `one-queue`, `one-mob`, `one-base-images`, `one-test`, `one-doc`) exist, clone any missing ones from `https://github.com/k2hvn/<repo>.git` on the `init` branch, and fetch/checkout `init` in each repository.
 ```
 
 ---
@@ -97,14 +95,6 @@ FILE_LOCAL_PATH=/data/files
 
 # Internal service token
 AI_SERVICE_TOKEN=dev-ai-service-token
-
-# Optional integrations (leave empty to keep disabled in standalone mode)
-JUDGE0_URL=
-JUDGE0_AUTH_TOKEN=
-JUDGE0_LANGUAGE_IDS=
-LIVEKIT_URL=
-LIVEKIT_API_KEY=
-LIVEKIT_API_SECRET=
 ```
 
 **Prompt:**
@@ -149,7 +139,7 @@ services:
       - postgres-data:/var/lib/postgresql/data
       - ./docker/postgres/init-databases.sh:/docker-entrypoint-initdb.d/01-create-queue-db.sh:ro
     networks:
-      - lms_network
+      - one_network
     deploy:
       resources:
         limits:
@@ -172,7 +162,7 @@ services:
     volumes:
       - redis-data:/data
     networks:
-      - lms_network
+      - one_network
     deploy:
       resources:
         limits:
@@ -230,30 +220,13 @@ services:
       LOCAL_AUTH_BOOTSTRAP_ADMIN_PASSWORD: ${LOCAL_AUTH_BOOTSTRAP_ADMIN_PASSWORD:-}
       OIDC_PROVIDERS_JSON: ${OIDC_PROVIDERS_JSON:-}
       ALLOWED_SSO_REDIRECT_ORIGINS: ${ALLOWED_SSO_REDIRECT_ORIGINS:-}
-      JUDGE0_URL: ${JUDGE0_URL:-}
-      JUDGE0_AUTH_TOKEN: ${JUDGE0_AUTH_TOKEN:-}
-      JUDGE0_AUTH_HEADER: ${JUDGE0_AUTH_HEADER:-X-Auth-Token}
-      JUDGE0_LANGUAGE_IDS: ${JUDGE0_LANGUAGE_IDS:-}
-      JUDGE0_POLL_INTERVAL: ${JUDGE0_POLL_INTERVAL:-10s}
       NOTIFICATION_WEB_URL: ${WEB_ORIGIN:-http://localhost:${WEB_PORT:-8001}}
       FILE_ENCRYPTION_KEY: ${FILE_ENCRYPTION_KEY:-}
-      PAYPAL_MODE: ${PAYPAL_MODE:-sandbox}
-      PAYPAL_CLIENT_ID: ${PAYPAL_CLIENT_ID:-}
-      PAYPAL_CLIENT_SECRET: ${PAYPAL_CLIENT_SECRET:-}
-      PAYPAL_RETURN_URL: ${PAYPAL_RETURN_URL:-}
-      PAYPAL_CANCEL_URL: ${PAYPAL_CANCEL_URL:-}
-      PAYPAL_ALLOW_MOCK: ${PAYPAL_ALLOW_MOCK:-}
       AI_SERVICE_URL: http://ai:8095
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-dev-ai-service-token}
       QUEUE_SERVICE_URL: http://queue:8097
-      LIVEKIT_URL: ${LIVEKIT_URL:-}
-      LIVEKIT_INTERNAL_URL: ${LIVEKIT_INTERNAL_URL:-}
-      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-}
-      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-}
-      LIVEKIT_AGENT_NAME: ${LIVEKIT_AGENT_NAME:-ai-interviewer}
-      INTERVIEW_AGENT_SECRET: ${INTERVIEW_AGENT_SECRET:-${AI_SERVICE_TOKEN:-dev-ai-service-token}}
     networks:
-      - lms_network
+      - one_network
       - edge_network
     depends_on:
       postgres:
@@ -290,7 +263,7 @@ services:
     volumes:
       - ./.agents:/workspace/.agents:ro
     networks:
-      - lms_network
+      - one_network
       - edge_network
     depends_on:
       api:
@@ -308,7 +281,7 @@ services:
 
   ai: &ai-service
     build:
-      context: ./one-ai/service
+      context: ./one-ai
       dockerfile: Dockerfile
     restart: unless-stopped
     stop_grace_period: 60s
@@ -332,7 +305,7 @@ services:
       - ./.aicli/antigravity/config-antigravity:/etc/one-ai-cli-auth/config-antigravity:ro
       - ./.aicli/copilot:/etc/one-ai-cli-auth/copilot:ro
     networks:
-      - lms_network
+      - one_network
       - edge_network
     depends_on:
       api:
@@ -402,69 +375,6 @@ services:
       retries: 3
       start_period: 15s
 
-  # Optional LiveKit & AI Interview Agent stack. Enable with:
-  # docker compose --profile livekit up -d
-  livekit:
-    image: livekit/livekit-server:latest
-    profiles: ["livekit"]
-    restart: unless-stopped
-    stop_grace_period: 60s
-    command: --dev --bind 0.0.0.0 --node-ip ${LIVEKIT_NODE_IP:-127.0.0.1} --port ${LIVEKIT_PORT:-17880} --rtc.tcp_port ${LIVEKIT_RTC_TCP_PORT:-17881} --udp-port ${LIVEKIT_UDP_PORT:-17882}
-    ports:
-      - "${LIVEKIT_PORT:-17880}:${LIVEKIT_PORT:-17880}"
-      - "${LIVEKIT_RTC_TCP_PORT:-17881}:${LIVEKIT_RTC_TCP_PORT:-17881}"
-      - "${LIVEKIT_UDP_PORT:-17882}:${LIVEKIT_UDP_PORT:-17882}/udp"
-    networks:
-      - lms_network
-      - edge_network
-    deploy:
-      resources:
-        limits:
-          cpus: "1.0"
-          memory: 1G
-    healthcheck:
-      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:${LIVEKIT_PORT:-17880}/ >/dev/null 2>&1 || exit 1"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-
-  interview-agent:
-    build:
-      context: ./one-ai/service/interview_agent
-      dockerfile: Dockerfile
-    profiles: ["livekit"]
-    restart: unless-stopped
-    stop_grace_period: 60s
-    environment:
-      ONE_API_URL: http://api:8080/api/v1
-      INTERVIEW_AGENT_SECRET: ${INTERVIEW_AGENT_SECRET:-${AI_SERVICE_TOKEN:-dev-ai-service-token}}
-      LIVEKIT_URL: ${LIVEKIT_URL:-ws://livekit:${LIVEKIT_PORT:-17880}}
-      LIVEKIT_DOCKER_HOST: livekit
-      LIVEKIT_PUBLIC_URL: ${LIVEKIT_PUBLIC_URL:-}
-      LIVEKIT_API_KEY: ${LIVEKIT_API_KEY:-devkey}
-      LIVEKIT_API_SECRET: ${LIVEKIT_API_SECRET:-secret}
-      LIVEKIT_AGENT_NAME: ${LIVEKIT_AGENT_NAME:-ai-interviewer}
-      STT_PROVIDER: ${STT_PROVIDER:-whisper}
-    networks:
-      - lms_network
-      - edge_network
-    depends_on:
-      api:
-        condition: service_healthy
-      livekit:
-        condition: service_healthy
-    deploy:
-      resources:
-        limits:
-          cpus: "2.0"
-          memory: 4G
-    healthcheck:
-      test: ["CMD", "curl", "-fsS", "http://localhost:8081/"]
-      interval: 30s
-      timeout: 5s
-      retries: 3
-      start_period: 30s
-
   queue:
     build:
       context: ./one-queue
@@ -492,7 +402,7 @@ services:
       ONE_API_URL: http://api:8080/api/v1
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-dev-ai-service-token}
     networks:
-      - lms_network
+      - one_network
       - edge_network
     depends_on:
       postgres:
@@ -541,7 +451,7 @@ services:
       ONE_API_URL: http://api:8080/api/v1
       AI_SERVICE_TOKEN: ${AI_SERVICE_TOKEN:-dev-ai-service-token}
     networks:
-      - lms_network
+      - one_network
       - edge_network
     depends_on:
       postgres:
@@ -593,7 +503,7 @@ services:
     ports:
       - "${HOST_BIND_IP:-127.0.0.1}:${KEYCLOAK_PORT:-8088}:8080"
     networks:
-      - lms_network
+      - one_network
       - edge_network
     deploy:
       resources:
@@ -607,7 +517,7 @@ volumes:
   file-data:
 
 networks:
-  lms_network:
+  one_network:
     driver: bridge
     internal: true
   edge_network:
